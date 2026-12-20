@@ -12,6 +12,10 @@ import (
 
 	laravel "go.laravel.com"
 	"go.laravel.com/console"
+	"go.laravel.com/model"
+
+	"zemperlead/models"
+	"zemperlead/services"
 )
 
 var (
@@ -51,6 +55,10 @@ func (c *MakeScreen) Run(ctx context.Context, out *console.Console) error {
 		return console.Usagef("%v", err)
 	}
 
+	if err := requireLead(ctx, slug); err != nil {
+		return err
+	}
+
 	dir := filepath.Join(c.to, slug)
 	var taken []string
 	for _, page := range pages {
@@ -84,6 +92,33 @@ func (c *MakeScreen) Run(ctx context.Context, out *console.Console) error {
 	out.Linef("Edítalas y recompila con `npm run build` (o reinicia `npm run dev`). Las que borres vuelven a ser las de siempre.")
 
 	return nil
+}
+
+// requireLead stops a screen being made for a slug no company has a LEAD for: its pages
+// would be picked by the slug alone, so a typo would leave screens nobody ever sees.
+func requireLead(ctx context.Context, slug string) error {
+	companies, err := model.Query[models.Tenant]().WhereEq("active", true).OrderBy("slug").Get(ctx)
+	if err != nil {
+		return err
+	}
+
+	manager := services.From(ctx).Tenancy
+	for _, company := range companies {
+		conn, err := manager.Open(company)
+		if err != nil {
+			return err
+		}
+
+		found, err := model.Query[models.Bread]().WhereEq("slug", slug).Exists(conn.Context(ctx))
+		if err != nil {
+			return err
+		}
+		if found {
+			return nil
+		}
+	}
+
+	return fmt.Errorf("ninguna empresa tiene un LEAD con la dirección %q: créalo primero en el sitio central (LEAD) y vuelve a ejecutar el comando", slug)
 }
 
 // pages is the pages to copy: the ones named in --only, or all of them.

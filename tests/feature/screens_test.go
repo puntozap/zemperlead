@@ -8,6 +8,9 @@ import (
 	"strings"
 	"testing"
 
+	"go.laravel.com/laraveltest"
+
+	"zemperlead/bread"
 	"zemperlead/tests"
 )
 
@@ -28,6 +31,23 @@ func screenDirs(t *testing.T) (stock, to string) {
 	return stock, to
 }
 
+// leadIn gives the company a LEAD at /b/<slug>, which is what a screen needs to be made.
+func leadIn(t *testing.T, client *laraveltest.Client, company, slug string) {
+	t.Helper()
+
+	ctx := tests.InTenant(t, client, tests.Tenant(t, client, company))
+	tests.SampleTables(t, ctx)
+
+	def, err := bread.Suggest(ctx, "residentes")
+	if err != nil {
+		t.Fatal(err)
+	}
+	def.Slug = slug
+	if _, err := bread.Save(ctx, def); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func screenFiles(t *testing.T, dir string) []string {
 	t.Helper()
 
@@ -46,6 +66,7 @@ func screenFiles(t *testing.T, dir string) []string {
 func TestMakeScreenCopiesTheStockPagesToTheTable(t *testing.T) {
 	client := tests.New(t)
 	stock, to := screenDirs(t)
+	leadIn(t, client, "sol", "clients")
 
 	client.Command("make:screen clients --stock=" + stock + " --to=" + to).AssertSuccessful().AssertErrorOutputContains("clients/Index.tsx")
 
@@ -62,6 +83,7 @@ func TestMakeScreenCopiesTheStockPagesToTheTable(t *testing.T) {
 func TestMakeScreenCopiesOnlyThePagesAsked(t *testing.T) {
 	client := tests.New(t)
 	stock, to := screenDirs(t)
+	leadIn(t, client, "sol", "clients")
 
 	client.Command("make:screen clients --only=Form,Index --stock=" + stock + " --to=" + to).AssertSuccessful()
 
@@ -73,6 +95,7 @@ func TestMakeScreenCopiesOnlyThePagesAsked(t *testing.T) {
 func TestMakeScreenNeverOverwritesWhatSomeoneEdited(t *testing.T) {
 	client := tests.New(t)
 	stock, to := screenDirs(t)
+	leadIn(t, client, "sol", "clients")
 
 	if err := os.MkdirAll(to+"/clients", 0o755); err != nil {
 		t.Fatal(err)
@@ -88,6 +111,38 @@ func TestMakeScreenNeverOverwritesWhatSomeoneEdited(t *testing.T) {
 	}
 	if body, _ := os.ReadFile(to + "/clients/Index.tsx"); string(body) != "// mine\n" {
 		t.Fatalf("the edited page must stay as it was, got %q", body)
+	}
+}
+
+func TestMakeScreenNeedsALeadWithThatAddress(t *testing.T) {
+	client := tests.New(t)
+	stock, to := screenDirs(t)
+	flags := " --stock=" + stock + " --to=" + to
+
+	// No company at all.
+	client.Command("make:screen clients" + flags).AssertFailed().AssertErrorOutputContains("LEAD")
+
+	// A company whose LEAD has another address: a typo must not leave screens nobody sees.
+	leadIn(t, client, "sol", "residents")
+	client.Command("make:screen clients" + flags).AssertFailed().AssertErrorOutputContains("clients")
+
+	if got := screenFiles(t, to); len(got) != 0 {
+		t.Fatalf("a refused request writes nothing, got %v", got)
+	}
+}
+
+func TestMakeScreenAcceptsALeadOfAnyCompany(t *testing.T) {
+	client := tests.New(t)
+	stock, to := screenDirs(t)
+
+	// The first company by name has none; the LEAD is in the second.
+	tests.Tenant(t, client, "luna")
+	leadIn(t, client, "sol", "clients")
+
+	client.Command("make:screen clients --stock=" + stock + " --to=" + to).AssertSuccessful()
+
+	if got := screenFiles(t, to+"/clients"); len(got) != 3 {
+		t.Fatalf("the three pages should be copied, got %v", got)
 	}
 }
 

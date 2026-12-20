@@ -8,4 +8,5 @@ var All = []laravel.Command{
 	&MakeController{},
 	&TenantCreate{},
 	&TenantMigrate{},
+	&MakePage{},
 }

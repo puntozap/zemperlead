@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zemperLEAD docs</title>
+<meta name="claude:search" content="Multilingual documentation site for zemperLEAD, a multi-company admin panel built with Go and Laravel for Go. It has a sidebar, search, a language switcher (English and Spanish, more can be added) and pages on installation, concepts, a tutorial, development and reference. It looks like the Voyager docs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: barra superior fija, menú lateral a la izquierda, artículo al centro, "En esta página" a la derecha */
+:root {
+  --bg: #ffffff;
+  --panel: #f4f6fa;
+  --ink: #1b2333;
+  --muted: #5d6882;
+  --line: #e2e6ef;
+  --accent: #2563eb;
+  --accent-soft: #e8efff;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --note-bg: #eef5ff;
+  --note-line: #2563eb;
+  --warn-bg: #fff6e5;
+  --warn-line: #d98a00;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1422; --panel: #151c2e; --ink: #e6eaf4; --muted: #99a3bd; --line: #26304a;
+    --accent: #6ea0ff; --accent-soft: #1a2747; --code-bg: #080c17; --code-ink: #e2e8f0;
+    --note-bg: #14213d; --note-line: #6ea0ff; --warn-bg: #2b2112; --warn-line: #f0a929;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1422; --panel: #151c2e; --ink: #e6eaf4; --muted: #99a3bd; --line: #26304a;
+  --accent: #6ea0ff; --accent-soft: #1a2747; --code-bg: #080c17; --code-ink: #e2e8f0;
+  --note-bg: #14213d; --note-line: #6ea0ff; --warn-bg: #2b2112; --warn-line: #f0a929;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand b { color: var(--accent); }
+.search { flex: 1; max-width: 420px; position: relative; }
+.search input { width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; }
+.results { position: absolute; top: 44px; left: 0; right: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.15); max-height: 340px; overflow: auto; display: none; }
+.results.open { display: block; }
+.results a { display: block; padding: 10px 14px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.results a:last-child { border-bottom: 0; }
+.results a:hover { background: var(--accent-soft); }
+.results small { display: block; color: var(--muted); font-size: 12px; }
+.spacer { flex: 1; }
+.icon-btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.menu-btn { display: none; }
+
+.shell { display: grid; grid-template-columns: 270px minmax(0, 1fr) 210px; max-width: 1320px; margin: 0 auto; }
+nav.side { position: sticky; top: 61px; align-self: start; height: calc(100vh - 61px); overflow: auto; padding: 24px 12px 40px 20px; border-right: 1px solid var(--line); }
+nav.side h4 { margin: 22px 0 6px 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+nav.side h4:first-child { margin-top: 0; }
+nav.side a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 15px; }
+nav.side a:hover { background: var(--panel); }
+nav.side a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+main { padding: 36px 48px 80px; min-width: 0; }
+article { max-width: 760px; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .06em; }
+h1 { font-family: var(--font-display); font-size: 36px; line-height: 1.2; margin: 0 0 16px; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 24px; margin: 44px 0 12px; padding-top: 8px; text-wrap: balance; }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, li { max-width: 68ch; }
+.lead { font-size: 18px; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; }
+pre { position: relative; margin: 16px 0; background: var(--code-bg); color: var(--code-ink); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
+pre button { position: absolute; top: 8px; right: 8px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; border-radius: 6px; font: inherit; font-size: 12px; padding: 3px 9px; cursor: pointer; }
+.note, .warn { margin: 18px 0; padding: 12px 16px; border-left: 4px solid var(--note-line); background: var(--note-bg); border-radius: 0 8px 8px 0; }
+.warn { border-left-color: var(--warn-line); background: var(--warn-bg); }
+.note p, .warn p { margin: 0; }
+.note strong:first-child, .warn strong:first-child { display: block; margin-bottom: 2px; }
+.table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--panel); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 18px 0; }
+ol.steps > li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 600; display: grid; place-items: center; font-size: 14px; }
+ol.steps > li > strong { display: block; margin-bottom: 2px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+.card { display: block; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-decoration: none; color: var(--ink); }
+.card:hover { border-color: var(--accent); }
+.card b { display: block; color: var(--accent); margin-bottom: 4px; }
+.card span { font-size: 14px; color: var(--muted); line-height: 1.5; display: block; }
+
+.map { display: grid; gap: 12px; margin: 20px 0; }
+.map .box { border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--panel); }
+.map .box.central { border-color: var(--accent); background: var(--accent-soft); }
+.map .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.map small { display: block; color: var(--muted); }
+.map .arrow { text-align: center; color: var(--muted); font-size: 13px; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pager a { flex: 1; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); }
+.pager a:hover { border-color: var(--accent); }
+.pager small { display: block; color: var(--muted); font-size: 12px; }
+.pager a.next { text-align: right; }
+
+aside.toc { position: sticky; top: 61px; align-self: start; padding: 36px 16px; font-size: 14px; }
+aside.toc h5 { margin: 0 0 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+aside.toc a { display: block; padding: 3px 0; color: var(--muted); text-decoration: none; }
+aside.toc a:hover { color: var(--accent); }
+
+@media (max-width: 1100px) { .shell { grid-template-columns: 250px minmax(0, 1fr); } aside.toc { display: none; } }
+@media (max-width: 800px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  main { padding: 24px 16px 60px; }
+  .menu-btn { display: inline-block; }
+  nav.side { position: fixed; z-index: 15; top: 61px; left: 0; width: 280px; background: var(--bg); transform: translateX(-100%); transition: transform .2s; }
+  nav.side.open { transform: none; box-shadow: 0 0 40px rgba(0,0,0,.3); }
+  h1 { font-size: 28px; }
+  .search { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } nav.side { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button"></button>
+  <a class="brand" href="#introduction">zemper<b>LEAD</b> <span id="brand-sub" style="font-weight:500;color:var(--muted)">docs</span></a>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off">
+    <div class="results" id="results"></div>
+  </div>
+  <span class="spacer"></span>
+  <select class="icon-btn" id="lang"></select>
+  <button class="icon-btn" id="theme" type="button"></button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side"></nav>
+  <main><article id="page"></article></main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<script src="lang/es.js"></script>
+<script src="lang/en.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

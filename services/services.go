@@ -15,6 +15,8 @@ type Services struct {
 	// MigrationsDir is where the migrations of the companies are written when
 	// a table is made from the screen. Empty where the source isn't on disk.
 	MigrationsDir string
+	// SuperadminEmail and SuperadminPassword are who db:seed creates on the central site.
+	SuperadminEmail, SuperadminPassword string
 }
 
 func New(env *config.Env, app *laravel.App) Services {
@@ -27,7 +29,9 @@ func New(env *config.Env, app *laravel.App) Services {
 	}
 
 	return Services{
-		MigrationsDir: dir,
+		MigrationsDir:      dir,
+		SuperadminEmail:    env.String("SUPERADMIN_EMAIL", "admin@example.com"),
+		SuperadminPassword: env.String("SUPERADMIN_PASSWORD", ""),
 		Tenancy: tenancy.NewManager(
 			env.String("DATABASE_URL", ""),
 			env.String("TENANCY_DOMAIN", "localhost"),

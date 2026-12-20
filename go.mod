@@ -1,4 +1,4 @@
-module app
+module zemperlead
 
 go 1.27
 

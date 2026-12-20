@@ -3,8 +3,8 @@ package feature_test
 import (
 	"testing"
 
-	"app/database/factories"
-	"app/tests"
+	"zemperlead/database/factories"
+	"zemperlead/tests"
 )
 
 func TestGuestsAreRedirectedToLogin(t *testing.T) {

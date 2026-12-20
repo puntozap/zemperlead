@@ -9,9 +9,9 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
-	"app/models"
-	"app/services"
-	"app/tenancy"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tenancy"
 )
 
 // Identify reads the tenant from the request's subdomain and runs the rest of

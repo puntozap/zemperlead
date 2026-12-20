@@ -7,9 +7,9 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/services"
-	"app/tests"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tests"
 )
 
 func dropTenantOnCleanup(t *testing.T, client *laraveltest.Client, database string) {

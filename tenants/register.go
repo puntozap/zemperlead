@@ -9,9 +9,9 @@ import (
 	"go.laravel.com/hash"
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/rbac"
-	"app/tenancy"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tenancy"
 )
 
 // NewTenant is what it takes to open a company. Without an AdminEmail the

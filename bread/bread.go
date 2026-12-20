@@ -14,7 +14,7 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/schema"
 
-	"app/models"
+	"zemperlead/models"
 )
 
 // The kinds of field a column can be shown as.

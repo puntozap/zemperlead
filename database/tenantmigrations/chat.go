@@ -5,7 +5,7 @@ import (
 
 	"go.laravel.com/schema"
 
-	"app/rbac"
+	"zemperlead/rbac"
 )
 
 // createChatMessagesTable keeps each user's conversation with the assistant.

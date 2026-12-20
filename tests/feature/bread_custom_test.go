@@ -13,9 +13,9 @@ import (
 	"go.laravel.com/validation"
 	"go.laravel.com/web"
 
-	"app/bread"
-	"app/models"
-	"app/tests"
+	"zemperlead/bread"
+	"zemperlead/models"
+	"zemperlead/tests"
 )
 
 func itoa(n int64) string { return strconv.FormatInt(n, 10) }

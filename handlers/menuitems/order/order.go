@@ -12,9 +12,9 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"app/models"
-	"app/policies"
-	"app/rbac"
+	"zemperlead/models"
+	"zemperlead/policies"
+	"zemperlead/rbac"
 )
 
 type MoveForm struct {

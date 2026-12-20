@@ -13,8 +13,8 @@ import (
 	"go.laravel.com/db/mysql"
 	"go.laravel.com/model"
 
-	"app/database/tenantmigrations"
-	"app/models"
+	"zemperlead/database/tenantmigrations"
+	"zemperlead/models"
 )
 
 // maxConnections is per tenant. MySQL needs at least two to migrate.

@@ -13,11 +13,11 @@ import (
 	"go.laravel.com/schema"
 	"go.laravel.com/validation"
 
-	"app/bread"
-	"app/database/tenantmigrations"
-	"app/models"
-	"app/schemautil"
-	"app/tenancy"
+	"zemperlead/bread"
+	"zemperlead/database/tenantmigrations"
+	"zemperlead/models"
+	"zemperlead/schemautil"
+	"zemperlead/tenancy"
 )
 
 // TableRemoval is a table to drop from every company. It loses its rows for
@@ -105,7 +105,7 @@ func NewTableRemovalMigration(rem TableRemoval, at time.Time) (Migration, error)
 	}
 
 	var src bytes.Buffer
-	fmt.Fprintf(&src, "package tenantmigrations\n\nimport (\n\t\"context\"\n\n\t\"app/bread\"\n\t\"app/schemautil\"\n)\n\n")
+	fmt.Fprintf(&src, "package tenantmigrations\n\nimport (\n\t\"context\"\n\n\t\"zemperlead/bread\"\n\t\"zemperlead/schemautil\"\n)\n\n")
 	fmt.Fprintf(&src, "// %s drops the %q table, made from the superadmin's screen.\n// Its rows are lost: there is nothing to undo it with.\n", m.Func, rem.Table)
 	fmt.Fprintf(&src, "func %s(ctx context.Context) error {\n", m.Func)
 	fmt.Fprintf(&src, "\tif err := bread.ForgetTable(ctx, %q); err != nil {\n\t\treturn err\n\t}\n\n", rem.Table)

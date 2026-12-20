@@ -7,10 +7,10 @@ import (
 
 	"go.laravel.com/model"
 
-	"app/database/factories"
-	"app/models"
-	"app/services"
-	"app/tests"
+	"zemperlead/database/factories"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tests"
 )
 
 func databaseExists(t *testing.T, ctx context.Context, name string) bool {

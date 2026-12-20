@@ -5,7 +5,7 @@ import (
 
 	"go.laravel.com/laraveltest"
 
-	"app/bootstrap"
+	"zemperlead/bootstrap"
 )
 
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {

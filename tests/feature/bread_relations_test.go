@@ -9,10 +9,10 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"app/bread"
-	"app/models"
-	"app/rbac"
-	"app/tests"
+	"zemperlead/bread"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tests"
 )
 
 // servicesField is the many-to-many relation of a resident, as the superadmin adds it.

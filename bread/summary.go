@@ -13,7 +13,7 @@ import (
 	"go.laravel.com/schema"
 	"go.laravel.com/validation"
 
-	"app/models"
+	"zemperlead/models"
 )
 
 const (

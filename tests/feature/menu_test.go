@@ -9,10 +9,10 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"app/menu"
-	"app/models"
-	"app/rbac"
-	"app/tests"
+	"zemperlead/menu"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tests"
 )
 
 type menuApp struct {

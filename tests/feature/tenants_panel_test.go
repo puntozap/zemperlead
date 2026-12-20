@@ -9,10 +9,10 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/services"
-	"app/tenants"
-	"app/tests"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tenants"
+	"zemperlead/tests"
 )
 
 const centralHost = "http://example.com"

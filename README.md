@@ -1,34 +1,35 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# zemperLEAD
 
-## About Laravel
+El panel de administración que faltaba para Laravel for Go. Multiempresa, con roles y permisos, y pantallas generadas desde tus tablas.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+**LEAD** (List, Edit, Add, Delete) es el nombre de esas pantallas: eliges una tabla y obtienes su listado, detalle, edición y creación.
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+## Qué incluye
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Inicio de sesión y registro.
+- Multiempresa: cada empresa tiene su base de datos y su subdominio; el superadmin vive en el sitio central.
+- Roles y permisos por pantalla.
+- Constructor de menú.
+- Constructor de tablas: crear tablas, agregar y eliminar columnas, y eliminar tablas, en todas las empresas a la vez y con su migración.
+- LEAD con relaciones, resumen por período y copia a otras empresas.
+- Tema y columnas del formulario por empresa.
+- Asistente de IA por empresa.
 
-## Learning Laravel
+## Instalación
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+```
+cp .env.example .env     # ajusta DATABASE_URL y TENANCY_DOMAIN
+npm install
+go run . migrate
+go run . db:seed         # crea el superadmin
+npm run dev              # y en otra terminal: go run .
+```
 
-## Code of Conduct
+## Comandos
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Pruebas: `go test ./...`
+- Empresa nueva: `go run . tenant:create <slug> --name="..." --admin-email=... --admin-password=...`
+- Migrar las empresas: `go run . tenant:migrate`
+- Tipos del frontend: `npm run types:check`
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Construido sobre [Laravel for Go](https://laravel.com/go/docs).

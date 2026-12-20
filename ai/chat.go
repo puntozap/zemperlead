@@ -8,7 +8,7 @@ import (
 
 	"go.laravel.com/httpclient"
 
-	"app/models"
+	"zemperlead/models"
 )
 
 const (

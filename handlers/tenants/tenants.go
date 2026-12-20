@@ -11,10 +11,10 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"app/models"
-	"app/services"
-	"app/tenants"
-	"app/theme"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tenants"
+	"zemperlead/theme"
 )
 
 // UpdateTenant is the company's name, whether it is on, and its colors. A

@@ -9,9 +9,9 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/rbac"
-	"app/tests"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tests"
 )
 
 const solHost = "http://sol.example.com"

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"app/tests"
+	"zemperlead/tests"
 )
 
 // Every database starts its user IDs at 1, so a session cookie that crosses

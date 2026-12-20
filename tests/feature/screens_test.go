@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"app/tests"
+	"zemperlead/tests"
 )
 
 // screenDirs makes a stock folder with the three pages and an empty place to copy them to.

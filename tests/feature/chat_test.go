@@ -11,10 +11,10 @@ import (
 	"go.laravel.com/httpclienttest"
 	"go.laravel.com/model"
 
-	"app/ai"
-	"app/models"
-	"app/rbac"
-	"app/tests"
+	"zemperlead/ai"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tests"
 )
 
 const (

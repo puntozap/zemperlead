@@ -5,7 +5,7 @@ import (
 
 	"go.laravel.com/web"
 
-	"app/tenancy"
+	"zemperlead/tenancy"
 )
 
 // RequireTenant answers 404 on the central site, for pages whose tables only

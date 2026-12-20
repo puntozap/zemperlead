@@ -5,8 +5,8 @@ import (
 
 	"go.laravel.com/web"
 
-	"app/bread"
-	"app/rbac"
+	"zemperlead/bread"
+	"zemperlead/rbac"
 )
 
 // Summary answers the panel of a screen with the result of a period: what the

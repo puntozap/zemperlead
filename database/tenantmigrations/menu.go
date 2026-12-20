@@ -7,9 +7,9 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/schema"
 
-	"app/menu"
-	"app/models"
-	"app/rbac"
+	"zemperlead/menu"
+	"zemperlead/models"
+	"zemperlead/rbac"
 )
 
 func createMenuItemsTable(ctx context.Context) error {

@@ -7,11 +7,11 @@ import (
 
 	"go.laravel.com/model"
 
-	"app/menu"
-	"app/models"
-	"app/rbac"
-	"app/tests"
-	"app/theme"
+	"zemperlead/menu"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tests"
+	"zemperlead/theme"
 )
 
 func themeForm(overrides map[string]string) url.Values {

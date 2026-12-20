@@ -7,8 +7,8 @@ import (
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 
-	"app/models"
-	"app/tenancy"
+	"zemperlead/models"
+	"zemperlead/tenancy"
 )
 
 // MinPasswordLength is the shortest password a company's first administrator may have.

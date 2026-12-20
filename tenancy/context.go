@@ -3,7 +3,7 @@ package tenancy
 import (
 	"context"
 
-	"app/models"
+	"zemperlead/models"
 )
 
 type contextKey struct{}

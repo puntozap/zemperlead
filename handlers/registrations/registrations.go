@@ -9,8 +9,8 @@ import (
 	"go.laravel.com/rate"
 	"go.laravel.com/web"
 
-	"app/services"
-	"app/tenants"
+	"zemperlead/services"
+	"zemperlead/tenants"
 )
 
 // perHour bounds how many companies one connection may open: each one creates

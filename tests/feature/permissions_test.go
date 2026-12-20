@@ -3,9 +3,9 @@ package feature_test
 import (
 	"testing"
 
-	"app/policies"
-	"app/rbac"
-	"app/tests"
+	"zemperlead/policies"
+	"zemperlead/rbac"
+	"zemperlead/tests"
 )
 
 func TestUsersWithoutARoleCanDoNothing(t *testing.T) {

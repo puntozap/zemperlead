@@ -14,10 +14,10 @@ import (
 	"go.laravel.com/schema"
 	"go.laravel.com/validation"
 
-	"app/bread"
-	"app/models"
-	"app/schemautil"
-	"app/tenancy"
+	"zemperlead/bread"
+	"zemperlead/models"
+	"zemperlead/schemautil"
+	"zemperlead/tenancy"
 )
 
 // Removal is a column to drop from a table every company has. It loses the data
@@ -129,7 +129,7 @@ func NewRemovalMigration(rem Removal, at time.Time) (Migration, error) {
 	}
 
 	var src bytes.Buffer
-	fmt.Fprintf(&src, "package tenantmigrations\n\nimport (\n\t\"context\"\n\n\t\"app/bread\"\n\t\"app/schemautil\"\n)\n\n")
+	fmt.Fprintf(&src, "package tenantmigrations\n\nimport (\n\t\"context\"\n\n\t\"zemperlead/bread\"\n\t\"zemperlead/schemautil\"\n)\n\n")
 	fmt.Fprintf(&src, "// %s drops the %q column of %q, made from the superadmin's screen.\n// The data in it is lost: there is nothing to undo it with.\n", m.Func, rem.Column, rem.Table)
 	fmt.Fprintf(&src, "func %s(ctx context.Context) error {\n", m.Func)
 	fmt.Fprintf(&src, "\tif err := bread.ForgetColumn(ctx, %q, %q); err != nil {\n\t\treturn err\n\t}\n\n", rem.Table, rem.Column)

@@ -17,11 +17,11 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"app/ai"
-	"app/models"
-	"app/policies"
-	"app/rbac"
-	"app/tenancy"
+	"zemperlead/ai"
+	"zemperlead/models"
+	"zemperlead/policies"
+	"zemperlead/rbac"
+	"zemperlead/tenancy"
 )
 
 const (

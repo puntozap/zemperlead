@@ -7,8 +7,8 @@ import (
 
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/rbac"
+	"zemperlead/models"
+	"zemperlead/rbac"
 )
 
 // Icons are the names an item may use; the frontend draws each one.

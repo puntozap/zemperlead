@@ -15,11 +15,11 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/schema"
 
-	"app/bread"
-	"app/models"
-	"app/services"
-	"app/tables"
-	"app/tests"
+	"zemperlead/bread"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tables"
+	"zemperlead/tests"
 )
 
 const registryStub = `package tenantmigrations

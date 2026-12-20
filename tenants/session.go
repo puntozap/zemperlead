@@ -3,8 +3,8 @@ package tenants
 import (
 	"go.laravel.com/web"
 
-	"app/models"
-	"app/tenancy"
+	"zemperlead/models"
+	"zemperlead/tenancy"
 )
 
 // SessionKey holds the slug of the tenant a session logged in on, or "" for

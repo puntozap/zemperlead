@@ -5,8 +5,8 @@ import (
 
 	laravel "go.laravel.com"
 
-	"app/database/factories"
-	"app/models"
+	"zemperlead/database/factories"
+	"zemperlead/models"
 )
 
 var All = []laravel.Seeder{

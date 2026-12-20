@@ -10,9 +10,9 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"app/models"
-	"app/policies"
-	"app/rbac"
+	"zemperlead/models"
+	"zemperlead/policies"
+	"zemperlead/rbac"
 )
 
 // Slot is where one item ends up after a drop: under which parent (nil for the

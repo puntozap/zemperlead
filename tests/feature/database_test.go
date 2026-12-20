@@ -3,7 +3,7 @@ package feature_test
 import (
 	"testing"
 
-	"app/tests"
+	"zemperlead/tests"
 )
 
 func TestSuperadminSeesTheTablesOfACompany(t *testing.T) {

@@ -11,10 +11,10 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"app/bread"
-	"app/models"
-	"app/rbac"
-	"app/tests"
+	"zemperlead/bread"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tests"
 )
 
 const residentsPath = solHost + "/b/residentes"

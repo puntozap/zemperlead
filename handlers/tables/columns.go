@@ -10,10 +10,10 @@ import (
 	"go.laravel.com/schema"
 	"go.laravel.com/web"
 
-	"app/bread"
-	"app/models"
-	"app/services"
-	"app/tables"
+	"zemperlead/bread"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tables"
 )
 
 // TableQuery says which table the form is about.

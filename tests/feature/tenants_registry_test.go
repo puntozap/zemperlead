@@ -6,8 +6,8 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/tests"
+	"zemperlead/models"
+	"zemperlead/tests"
 )
 
 func TestTenantsTableExists(t *testing.T) {

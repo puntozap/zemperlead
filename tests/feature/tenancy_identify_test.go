@@ -5,9 +5,9 @@ import (
 
 	"go.laravel.com/db"
 
-	"app/database/factories"
-	"app/models"
-	"app/tests"
+	"zemperlead/database/factories"
+	"zemperlead/models"
+	"zemperlead/tests"
 )
 
 func TestCentralHostServesTheCentralSite(t *testing.T) {

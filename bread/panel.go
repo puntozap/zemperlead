@@ -11,7 +11,7 @@ import (
 	"go.laravel.com/schema"
 	"go.laravel.com/validation"
 
-	"app/models"
+	"zemperlead/models"
 )
 
 // Panel is what the superadmin sets for the side panel of a screen: the columns

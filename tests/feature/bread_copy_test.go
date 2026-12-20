@@ -7,9 +7,9 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
-	"app/bread"
-	"app/models"
-	"app/tests"
+	"zemperlead/bread"
+	"zemperlead/models"
+	"zemperlead/tests"
 )
 
 func TestABreadIsCopiedToTheOtherCompanies(t *testing.T) {

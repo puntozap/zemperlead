@@ -5,7 +5,7 @@ package tenantmigrations
 import (
 	"go.laravel.com/db"
 
-	"app/database/migrations"
+	"zemperlead/database/migrations"
 )
 
 var All = []db.Migration{

@@ -5,9 +5,9 @@ import (
 
 	"go.laravel.com/auth"
 
-	"app/models"
-	"app/rbac"
-	"app/tenancy"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tenancy"
 )
 
 // Can allows action on resource when the user's role says so. Only the

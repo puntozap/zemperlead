@@ -12,9 +12,9 @@ import (
 	"go.laravel.com/console"
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/services"
-	"app/tenants"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tenants"
 )
 
 const minAdminPasswordLength = 8

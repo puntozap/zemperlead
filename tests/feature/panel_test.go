@@ -7,9 +7,9 @@ import (
 
 	"go.laravel.com/db"
 
-	"app/bread"
-	"app/rbac"
-	"app/tests"
+	"zemperlead/bread"
+	"zemperlead/rbac"
+	"zemperlead/tests"
 )
 
 const summaryPath = residentsPath + "/summary"

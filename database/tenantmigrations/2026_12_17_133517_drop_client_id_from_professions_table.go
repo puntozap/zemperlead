@@ -3,8 +3,8 @@ package tenantmigrations
 import (
 	"context"
 
-	"app/bread"
-	"app/schemautil"
+	"zemperlead/bread"
+	"zemperlead/schemautil"
 )
 
 // dropClientIdFromProfessionsTable2 drops the "client_id" column of "professions", made from the superadmin's screen.

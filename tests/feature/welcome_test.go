@@ -5,7 +5,7 @@ import (
 
 	laravel "go.laravel.com"
 
-	"app/tests"
+	"zemperlead/tests"
 )
 
 func TestTheWelcomePageRenders(t *testing.T) {

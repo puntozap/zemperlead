@@ -6,8 +6,8 @@ import (
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 
-	"app/tables"
-	"app/tenancy"
+	"zemperlead/tables"
+	"zemperlead/tenancy"
 )
 
 type Services struct {

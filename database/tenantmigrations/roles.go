@@ -5,7 +5,7 @@ import (
 
 	"go.laravel.com/schema"
 
-	"app/rbac"
+	"zemperlead/rbac"
 )
 
 func createRolesTable(ctx context.Context) error {

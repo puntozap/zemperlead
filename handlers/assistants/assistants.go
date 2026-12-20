@@ -13,8 +13,8 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"app/ai"
-	"app/models"
+	"zemperlead/ai"
+	"zemperlead/models"
 )
 
 // Assistant is what the superadmin fills in. A key left empty keeps the saved one.

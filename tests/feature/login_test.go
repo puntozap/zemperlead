@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"app/database/factories"
-	"app/tests"
+	"zemperlead/database/factories"
+	"zemperlead/tests"
 )
 
 func credentials(email, password string) url.Values {

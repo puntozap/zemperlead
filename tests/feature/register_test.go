@@ -6,9 +6,9 @@ import (
 
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/services"
-	"app/tests"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tests"
 )
 
 func TestAnyoneCanOpenACompany(t *testing.T) {

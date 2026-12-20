@@ -9,8 +9,8 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/schema"
 
-	"app/models"
-	"app/rbac"
+	"zemperlead/models"
+	"zemperlead/rbac"
 )
 
 // Spec is a stored BREAD with its fields in order: what the generic handler works from.

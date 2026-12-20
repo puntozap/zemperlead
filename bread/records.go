@@ -19,7 +19,7 @@ import (
 	"go.laravel.com/schema"
 	"go.laravel.com/validation"
 
-	"app/models"
+	"zemperlead/models"
 )
 
 // Record is one row of a BREAD's table, keyed by column. Relations also carry

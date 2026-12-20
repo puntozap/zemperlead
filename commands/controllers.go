@@ -92,7 +92,7 @@ func controllerSkeleton(name, table string) string {
 import (
 	"go.laravel.com/web"
 
-	"app/bread"
+	"zemperlead/bread"
 )
 
 // The model and the controller of the %[2]s table. Pick them in the BREAD editor; what is left out

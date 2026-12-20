@@ -9,7 +9,7 @@ import (
 
 	"go.laravel.com/crypt"
 
-	"app/models"
+	"zemperlead/models"
 )
 
 // Settings are what makes a company's assistant. They are kept encrypted in the

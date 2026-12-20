@@ -12,11 +12,11 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"app/database/factories"
-	"app/models"
-	"app/rbac"
-	"app/services"
-	"app/tenancy"
+	"zemperlead/database/factories"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/services"
+	"zemperlead/tenancy"
 )
 
 // Tenant provisions a tenant database for the test and drops it afterwards.

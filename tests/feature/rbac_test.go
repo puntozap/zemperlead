@@ -6,9 +6,9 @@ import (
 
 	"go.laravel.com/model"
 
-	"app/models"
-	"app/rbac"
-	"app/tests"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tests"
 )
 
 func TestTenantsStartWithTheDefaultRoles(t *testing.T) {

@@ -12,9 +12,9 @@ import (
 	"go.laravel.com/schema"
 	"go.laravel.com/validation"
 
-	"app/menu"
-	"app/models"
-	"app/rbac"
+	"zemperlead/menu"
+	"zemperlead/models"
+	"zemperlead/rbac"
 )
 
 var (

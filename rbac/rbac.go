@@ -9,7 +9,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
-	"app/models"
+	"zemperlead/models"
 )
 
 type Action string

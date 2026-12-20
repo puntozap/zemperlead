@@ -13,11 +13,11 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"app/bread"
-	"app/menu"
-	"app/models"
-	"app/services"
-	"app/tenants"
+	"zemperlead/bread"
+	"zemperlead/menu"
+	"zemperlead/models"
+	"zemperlead/services"
+	"zemperlead/tenants"
 )
 
 // Scope says which company a request is about, and which of its tables.

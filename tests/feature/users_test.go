@@ -8,11 +8,11 @@ import (
 
 	"go.laravel.com/model"
 
-	"app/menu"
-	"app/models"
-	"app/rbac"
-	"app/tenants"
-	"app/tests"
+	"zemperlead/menu"
+	"zemperlead/models"
+	"zemperlead/rbac"
+	"zemperlead/tenants"
+	"zemperlead/tests"
 )
 
 func userForm(name, email, password string, role models.Role) url.Values {

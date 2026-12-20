@@ -8,9 +8,9 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/schema"
 
-	"app/database/tenantmigrations"
-	"app/models"
-	"app/tenancy"
+	"zemperlead/database/tenantmigrations"
+	"zemperlead/models"
+	"zemperlead/tenancy"
 )
 
 // step is what a migration does in one company's database.

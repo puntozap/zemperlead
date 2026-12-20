@@ -13,10 +13,10 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"app/bread"
-	"app/models"
-	"app/policies"
-	"app/rbac"
+	"zemperlead/bread"
+	"zemperlead/models"
+	"zemperlead/policies"
+	"zemperlead/rbac"
 )
 
 const perPage = 15

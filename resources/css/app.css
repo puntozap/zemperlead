@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/forms";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../js';
+
+@source not '../../storage';
+
+@source inline("flex items-center justify-between gap-1 rounded-md border border-gray-200 border-gray-300 border-gray-900 bg-gray-900 hover:bg-gray-50 px-3 py-1.5 text-sm text-white text-gray-400 text-gray-700");
+
+/* Escala de grises tomada de clasesIngles (fondo #14161b, paneles #1a1d23, tarjetas #222630): al reemplazar zinc,
+   todas las pantallas toman esa paleta sin cambiar sus clases. El acento marca lo activo y la barra de estado. */
+@theme {
+    --color-zinc-50: #f5f6f8;
+    --color-zinc-100: #eceef2;
+    --color-zinc-200: #dde0e7;
+    --color-zinc-300: #c1c7d2;
+    --color-zinc-400: #98a0ae;
+    --color-zinc-500: #667082;
+    --color-zinc-600: #4b5363;
+    --color-zinc-700: #2f3542;
+    --color-zinc-800: #222630;
+    --color-zinc-900: #1a1d23;
+    --color-zinc-950: #14161b;
+    --color-accent-400: #60a5fa;
+    --color-accent-500: #3b82f6;
+    --color-accent-600: #2563eb;
+
+    --font-sans:
+        'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --color-primary-50: #111827;
+    --color-primary-100: #111827;
+    --color-primary-200: #111827;
+    --color-primary-300: #111827;
+    --color-primary-400: #111827;
+    --color-primary-500: #111827;
+    --color-primary-600: #111827;
+    --color-primary-700: #111827;
+    --color-primary-800: #111827;
+    --color-primary-900: #111827;
+    --color-primary-950: #111827;
+}
+
+/* Color de la ventana abierta (lo pone el diseño según el ítem del menú) y el texto que se lee sobre él. */
+:root {
+    --accent-ink: #ffffff;
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold shadow-sm transition-colors disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-accent-500 text-(--accent-ink) hover:brightness-110;
+    }
+
+    .input {
+        @apply block w-full rounded-lg border-0 bg-white px-3 py-2 text-sm text-zinc-950 shadow-sm ring-1 ring-zinc-950/10 placeholder:text-zinc-400 focus:ring-2 focus:ring-accent-500 disabled:opacity-60 dark:bg-white/5 dark:text-white dark:ring-white/20 dark:focus:ring-accent-500;
+    }
+
+    .checkbox {
+        @apply rounded border-zinc-300 text-accent-500 focus:ring-accent-500 dark:border-white/20 dark:bg-white/5;
+    }
+
+    .label {
+        @apply text-sm leading-6 font-medium text-zinc-950 dark:text-white;
+    }
+
+    .card {
+        @apply relative h-auto w-full rounded-lg border border-zinc-200/50 bg-white dark:border-zinc-700 dark:bg-zinc-800;
+    }
+
+    .link {
+        @apply text-sm font-medium text-zinc-700 underline underline-offset-2 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white;
+    }
+
+    .error {
+        @apply text-sm text-red-600 dark:text-red-400;
+    }
+}
+
+/* Cromo de la aplicación (estilo VS Code): barras, paneles y bordes comparten estas clases. */
+@layer components {
+    .shell {
+        @apply bg-zinc-100 text-zinc-600 dark:bg-zinc-950 dark:text-zinc-400;
+    }
+
+    .shell-line {
+        @apply border-zinc-200 dark:border-zinc-800;
+    }
+
+    .shell-button {
+        @apply inline-flex size-8 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100;
+    }
+
+    .on-accent {
+        @apply text-(--accent-ink);
+    }
+
+    .panel-title {
+        @apply text-[11px] font-semibold tracking-[0.12em] text-zinc-500 uppercase;
+    }
+}
+
+/*
+ * Every scrollbar in the app: slim, rounded and in the theme's grays, taking the window's color on hover. The
+ * -webkit rules are what style Chrome, Edge and Safari; scrollbar-color is the fallback for the rest. Setting
+ * scrollbar-color/width on the elements Chrome understands would switch the -webkit rules off, so it is gated.
+ */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-color: var(--color-zinc-300);
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-accent-500, var(--color-zinc-400));
+    background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background-color: var(--color-zinc-700);
+    background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+.dark ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-accent-500, var(--color-zinc-500));
+    background-clip: padding-box;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-zinc-300) transparent;
+    }
+
+    .dark * {
+        scrollbar-color: var(--color-zinc-700) transparent;
+    }
+}
+
+.scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+}
+
+/* The confirmation after a save: it slides in, glows in the company's color and empties its bar as it runs out. */
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.75rem) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes toast-glow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 1px color-mix(in srgb, var(--color-accent-400) 60%, transparent),
+            0 0 14px 0 color-mix(in srgb, var(--color-accent-500) 55%, transparent);
+    }
+    50% {
+        box-shadow:
+            0 0 0 1px color-mix(in srgb, var(--color-accent-400) 80%, transparent),
+            0 0 30px 4px color-mix(in srgb, var(--color-accent-500) 70%, transparent);
+    }
+}
+
+@keyframes toast-bar {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast,
+    .toast-bar {
+        animation: none !important;
+    }
+}
